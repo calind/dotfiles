@@ -87,3 +87,10 @@ bin/mpdev
 !/.codex/
 /.codex/*
 !/.codex/AGENTS.md
+
+# Copilot personal instructions and shared skill links
+!/.copilot/
+/.copilot/*
+!/.copilot/copilot-instructions.md
+!/.copilot/skills
+/.copilot/skills/*
