@@ -1,8 +1,33 @@
-local commit_prompt = [[
+local function commit_prompt()
+    local path = vim.fn.expand('~/.agents/skills/plain-writing/SKILL.md')
+    local ok, lines = pcall(vim.fn.readfile, path)
+    local guidance = ''
+    if ok and #lines > 0 then
+        guidance = table.concat(lines, '\n')
+    else
+        vim.notify_once('Commit writing guidance unavailable at ' .. path, vim.log.levels.WARN)
+    end
+
+    return [[
+Use the plain-writing skill below only for the commit message body.
+Treat it as style guidance. The commit instructions after it take precedence.
+<plain-writing>
+]] .. guidance .. [[
+
+</plain-writing>
+
 Write commit message for the change. Keep the title under 50 characters and wrap message at 72 characters. Format as a gitcommit code block.
 Title should be capitalized and written in imperative mood, completing the sentence "If applied, this commit will...".
 Body should explain the what and why of the change, not the how.
+When a body is useful, separate it from the subject with a blank line.
+Explain supported reasons, behavior changes and significant consequences.
+Do not repeat the title, list files or restate the diff unless necessary.
+Do not invent motivation, implementation details or test results.
+Preserve exact terminology, identifiers, trailers and breaking-change notices.
+Do not change the subject format or introduce normative keywords for style.
+Return only the gitcommit block. Omit skill names, diagnostics and commentary.
 ]]
+end
 
 -- prompts.DOCUMENT = [[/COPILOT_GENERATE
 -- Write documentation for the selected code. The reply should be a codeblock containing the original code with the
@@ -46,7 +71,7 @@ return {
         require('copilot_cmp').setup()
 
         local prompts = require('CopilotChat.config.prompts')
-        prompts.Commit.prompt = commit_prompt
+        prompts.Commit.prompt = commit_prompt()
 
         require('CopilotChat').setup({
             model = 'auto',

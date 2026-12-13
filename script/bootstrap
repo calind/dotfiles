@@ -10,23 +10,53 @@ function config {
 }
 
 
+# A checkout through a linked parent could replace an agent's configuration.
+for parent in .agents .agents/skills .codex .config; do
+    if [ -L "$parent" ] || { [ -e "$parent" ] && [ ! -d "$parent" ]; }; then
+        echo "Cannot install through $parent. Resolve this path before checkout." >&2
+        exit 1
+    fi
+done
+
 git clone --bare --depth=1 https://github.com/calind/dotfiles.git "${WORKDIR}/.dotfiles.git" || exit 1
 
 if [ ! -d "${BACKUP_DIR}" ] ; then
     mkdir -p "${BACKUP_DIR}"
 fi
 
-if config checkout 2> /dev/null ; then
+function backup {
+    echo "Backing up $1"
+    mkdir -p "$(dirname "${BACKUP_DIR}/$1")" || exit 1
+    mv "$1" "${BACKUP_DIR}/$1" || exit 1
+}
+
+# Keep the contents of a previous installation together, including nested Git metadata.
+for skill in plain-writing iso-24495 asd-ste100 bcp14 writing-policy; do
+    dir=".agents/skills/$skill"
+    if [ -e "$dir" ] || [ -L "$dir" ]; then
+        backup "$dir"
+    fi
+done
+
+# Read tracked paths directly so spaces and localized Git messages are harmless.
+if config checkout 2>/dev/null; then
     echo "Checked out config."
-else
-    echo "Backing up pre-existing dot files."
-    for path in $(config checkout 2>&1 | grep -E '^\s+' | awk '{print $1}') ; do
-        echo "Backing up $path"
-        if [ ! -d "$(dirname "${BACKUP_DIR}/$path")" ] ; then
-            mkdir -p "$(dirname "${BACKUP_DIR}/$path")"
-        fi
-        mv "${WORKDIR}/$path" "${BACKUP_DIR}/$path"
-   done
+    exit 0
 fi
 
-config checkout ; config submodule update --init --recursive
+while IFS= read -r -d '' path; do
+    # Skip paths below symlinks. Never move files from their targets.
+    parent=$(dirname "$path")
+    while [ "$parent" != "." ]; do
+        if [ -L "$parent" ] || { [ -e "$parent" ] && [ ! -d "$parent" ]; }; then
+            path=$parent
+        fi
+        parent=$(dirname "$parent")
+    done
+    if [ -e "$path" ] || [ -L "$path" ]; then
+        backup "$path"
+    fi
+done < <(config ls-tree -rz --name-only HEAD)
+
+config checkout || exit 1
+echo "Checked out config."

@@ -76,3 +76,14 @@ key*
 
 # Ignore mpdev
 bin/mpdev
+
+# Shared agent files and GitHub configuration
+!/.agents/
+!/.agents/**
+!/.github/
+!/.github/**
+
+# Codex global instructions
+!/.codex/
+/.codex/*
+!/.codex/AGENTS.md
