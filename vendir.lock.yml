@@ -12,7 +12,8 @@ directories:
   path: .agents/skills/plain-writing
 - contents:
   - git:
-      commitTitle: 'feat: ISO 24495-1 plain language skill with English and Traditional Chinese layers...'
+      commitTitle: 'feat: ISO 24495-1 plain language skill with English and Traditional
+        Chinese layers...'
       sha: 113656b0a6a6cbeb3b3c2bb7cf3bc29349cb05cf
     path: .
   path: .agents/skills/iso-24495
