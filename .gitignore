@@ -77,40 +77,13 @@ key*
 # Ignore mpdev
 bin/mpdev
 
-# Shared agent instructions and managed skills
+# Shared agent files and GitHub configuration
 !/.agents/
-/.agents/*
-!/.agents/AGENTS.md
-!/.agents/README.md
-!/.agents/skills/
-/.agents/skills/*
-!/.agents/skills/plain-writing/
-!/.agents/skills/iso-24495/
-!/.agents/skills/asd-ste100/
-!/.agents/skills/bcp14/
-!/.agents/skills/writing-policy/
+!/.agents/**
+!/.github/
+!/.github/**
 
+# Codex global instructions
 !/.codex/
 /.codex/*
 !/.codex/AGENTS.md
-!/.claude/
-/.claude/*
-!/.claude/CLAUDE.md
-!/.claude/skills/
-/.claude/skills/*
-!/.claude/skills/plain-writing
-!/.claude/skills/iso-24495
-!/.claude/skills/asd-ste100
-!/.claude/skills/bcp14
-!/.claude/skills/writing-policy
-!/.pi/
-/.pi/*
-!/.pi/agent/
-/.pi/agent/*
-!/.pi/agent/AGENTS.md
-!/.config/opencode/
-/.config/opencode/*
-!/.config/opencode/AGENTS.md
-!/.github/
-/.github/*
-!/.github/renovate.json

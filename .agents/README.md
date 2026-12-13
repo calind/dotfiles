@@ -101,7 +101,8 @@ native updater returns the skill files and lock together. Hosted scheduling
 and PR creation for refreshes still need verification.
 
 To add a skill, use its metadata name as the directory under `.agents/skills/`.
-Allow only that path and its individual Claude link in `.gitignore`.
+If Claude Code also needs the skill, add an individual relative symlink under
+`.claude/skills/` and stage that link explicitly.
 Add an independent vendir directory for an external skill. Keep its license
 and dependencies. Update the routing table and bootstrap backup list.
 
