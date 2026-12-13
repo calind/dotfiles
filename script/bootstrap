@@ -11,7 +11,7 @@ function config {
 
 
 # A checkout through a linked parent could replace an agent's configuration.
-for parent in .agents .agents/skills .codex .config; do
+for parent in .agents .agents/skills .codex .copilot .copilot/skills .config; do
     if [ -L "$parent" ] || { [ -e "$parent" ] && [ ! -d "$parent" ]; }; then
         echo "Cannot install through $parent. Resolve this path before checkout." >&2
         exit 1
