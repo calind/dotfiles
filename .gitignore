@@ -92,10 +92,5 @@ bin/mpdev
 !/.copilot/
 /.copilot/*
 !/.copilot/copilot-instructions.md
-!/.copilot/skills/
+!/.copilot/skills
 /.copilot/skills/*
-!/.copilot/skills/plain-writing
-!/.copilot/skills/iso-24495
-!/.copilot/skills/asd-ste100
-!/.copilot/skills/bcp14
-!/.copilot/skills/writing-policy

@@ -24,17 +24,22 @@ A Codex `AGENTS.override.md` can replace the global instructions.
 ## Use the skills in Copilot cloud sessions
 
 GitHub uses the root `.copilot/` directory to detect these dotfiles.
-The personal instruction file and the five skill links point to the
-canonical files in `.agents/`. GitHub copies the repository into the
-cloud sandbox home without running bootstrap.
+The personal instruction file links to `.agents/AGENTS.md`.
+The entire `.copilot/skills` directory links to `.agents/skills`.
+GitHub copies the repository into the cloud sandbox home without running
+bootstrap.
+
+On a local install, bootstrap backs up an existing `~/.copilot/skills/`
+directory before placing the link. To make a backed-up personal skill
+available again, move its directory to `~/.agents/skills/` under a unique name.
 
 1. In your personal GitHub settings, open **Copilot > Cloud**.
 2. Enable dotfiles and select `calind/dotfiles`. This selection also applies
    to Codespaces.
 3. Start or resume a **Cloud** sandbox after the changes reach the dotfiles
    repository. GitHub Actions sessions do not use this personalization.
-4. In the sandbox, verify that `~/.copilot/copilot-instructions.md` and the
-   five `SKILL.md` files under `~/.copilot/skills/` are readable. Ask Copilot
+4. In the sandbox, verify that the instruction and directory links resolve
+   and that the five `SKILL.md` files are readable through the directory link. Ask Copilot
    to apply `writing-policy` and `bcp14` to an example requirement. Check
    that Copilot loads both skills.
 

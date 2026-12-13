@@ -11,7 +11,7 @@ function config {
 
 
 # A checkout through a linked parent could replace an agent's configuration.
-for parent in .agents .agents/skills .codex .copilot .copilot/skills .config; do
+for parent in .agents .agents/skills .codex .copilot .config; do
     if [ -L "$parent" ] || { [ -e "$parent" ] && [ ! -d "$parent" ]; }; then
         echo "Cannot install through $parent. Resolve this path before checkout." >&2
         exit 1
@@ -29,6 +29,11 @@ function backup {
     mkdir -p "$(dirname "${BACKUP_DIR}/$1")" || exit 1
     mv "$1" "${BACKUP_DIR}/$1" || exit 1
 }
+
+# The checkout installs a symlink at this path. Keep any existing directory intact.
+if [ -d .copilot/skills ] && [ ! -L .copilot/skills ]; then
+    backup .copilot/skills
+fi
 
 # Keep the contents of a previous installation together, including nested Git metadata.
 for skill in plain-writing iso-24495 asd-ste100 bcp14 writing-policy; do
