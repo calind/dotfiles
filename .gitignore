@@ -81,6 +81,7 @@ bin/mpdev
 !/.agents/
 /.agents/*
 !/.agents/AGENTS.md
+!/.agents/README.md
 !/.agents/skills/
 /.agents/skills/*
 !/.agents/skills/plain-writing/
