@@ -123,9 +123,12 @@ agent behavior or contain executable code. Do not run scripts as part of sync.
 
 The Renovate configuration requests weekly lock maintenance on Mondays
 before 06:00 in Europe/Bucharest. It limits updates to vendir and disables
-automerge. The native manager needs a runner with vendir support.
+automerge. The native manager needs a runner with vendir support. Renovate detects
+the Git sources and refreshes the branch refs during lock maintenance.
 Confirm that an update PR includes changed skill files as well as the lock
-when upstream content changes. Hosted updates still need verification.
+when upstream content changes. A local artifact test verified that the
+native updater returns the skill files and lock together. Hosted scheduling
+and PR creation for refreshes still need verification.
 
 To add a skill, use its metadata name as the directory under `.agents/skills/`.
 Allow only that path and its individual Claude link in `.gitignore`.
