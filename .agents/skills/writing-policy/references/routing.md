@@ -7,7 +7,7 @@ A plus sign assigns strict Instructions to the indicated sections.
 |---|---|---|
 | README.md, ARCHITECTURE.md | Documentation | Conditional |
 | SECURITY.md | Documentation + requirements | Required |
-| AGENTS.md, CLAUDE.md, SKILL.md | Instructions | Required |
+| AGENTS.md, SKILL.md | Instructions | Required |
 | CONTRIBUTING.md | Documentation + instructions | Required |
 | GOVERNANCE.md | Documentation | Required |
 | SUPPORT.md, MAINTAINERS.md, ROADMAP.md, CODE_OF_CONDUCT.md | Documentation | Conditional |

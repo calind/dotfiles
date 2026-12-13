@@ -13,25 +13,13 @@ copies with the same skill name, including `iso24495` and `iso-24495`.
 
 ## Where agents find the files
 
-Edit [the shared instructions](AGENTS.md) once. Each global
-instruction file links to that file. Paths below are relative to your home.
+Codex and GitHub Copilot CLI both discover skills in `~/.agents/skills/`.
+Run `copilot skill list` to check the skills available to Copilot.
 
-| Agent | Instructions | Skill discovery |
-|---|---|---|
-| [Codex](https://developers.openai.com/codex/skills/) | `.codex/AGENTS.md` | `.agents/skills/` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/CLAUDE.md` | Individual links under `.claude/skills/` |
-| [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) | `.pi/agent/AGENTS.md` | `.agents/skills/` |
-| [OpenCode](https://opencode.ai/docs/skills/) | `.config/opencode/AGENTS.md` | `.agents/skills/` and Claude compatibility |
-
-These are default paths. Check custom profiles such as `CODEX_HOME`,
-`CLAUDE_CONFIG_DIR`, `PI_CODING_AGENT_DIR` and `XDG_CONFIG_HOME`.
+Edit [the shared instructions](AGENTS.md) to update the Codex global
+instructions. By default, `~/.codex/AGENTS.md` links to this file.
+If you set `CODEX_HOME`, check that directory for your active instructions.
 A Codex `AGENTS.override.md` can replace the global instructions.
-OpenCode can see both the Claude links and their targets. If it reports
-duplicates, check its Claude compatibility settings. Disabling Claude
-compatibility also affects other Claude skills.
-
-GitHub Copilot CLI also discovers the shared skills in `~/.agents/skills/`.
-Run `copilot skill list` to check the installed names.
 
 ## Choosing a writing style
 
@@ -101,17 +89,15 @@ native updater returns the skill files and lock together. Hosted scheduling
 and PR creation for refreshes still need verification.
 
 To add a skill, use its metadata name as the directory under `.agents/skills/`.
-If Claude Code also needs the skill, add an individual relative symlink under
-`.claude/skills/` and stage that link explicitly.
 Add an independent vendir directory for an external skill. Keep its license
 and dependencies. Update the routing table and bootstrap backup list.
 
 ## Checking discovery and routing
 
-Run `ls -l ~/.claude/skills` and check each agent's instruction link.
-Start a fresh session outside this repository. Ask the agent to list the
-five skills, identify their paths, and read a linked reference.
-Check for missing names, duplicates and unrelated skills that disappeared.
+Run `copilot skill list` outside this repository and check for the five shared
+skills. In a fresh Codex session, check that the global instructions resolve
+through `~/.codex/AGENTS.md`. Ask Codex to list the shared skills and read a
+reference. Check for missing names or duplicate copies.
 
 Use the [routing matrix](skills/writing-policy/references/routing.md)
 as expected results. Ask which skills apply to a README, an API contract,
