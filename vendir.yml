@@ -25,7 +25,13 @@ directories:
           url: https://github.com/danyuchn/iso-24495-skill
           ref: origin/master
           skipInitSubmodules: true
-        includePaths: [SKILL.md, LICENSE, "references/**/*.md", "examples/**/*.md"]
+        # Keep the shared principles and English materials.
+        includePaths:
+          - SKILL.md
+          - LICENSE
+          - references/principles.md
+          - references/english-techniques.md
+          - examples/before-after-en.md
   - path: .agents/skills/asd-ste100
     contents:
       - path: .

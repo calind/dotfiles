@@ -31,6 +31,11 @@ For a mixed document, use Documentation for the overall structure.
 Use Instructions for procedures, security-sensitive directions, and normative clauses.
 Apply each profile only where needed. Do not rewrite the whole document under each skill.
 
+For ISO 24495, use the shared principles for all languages. This installation
+includes the English techniques and examples. If the upstream instructions
+refer to the omitted Chinese materials, use the shared principles for Chinese
+text and the English techniques for any English sections.
+
 ## Independent requirement review
 
 - Required. Load `bcp14` for authoring, editing, and review. Keywords and a declaration are not automatically necessary.

@@ -68,6 +68,9 @@ OpenCode can see both the Claude links and their targets. If it reports
 duplicates, check its Claude compatibility settings. Disabling Claude
 compatibility also affects other Claude skills.
 
+GitHub Copilot CLI also discovers the shared skills in `~/.agents/skills/`.
+Run `copilot skill list` to check the installed names.
+
 ## Choosing a writing style
 
 The local [writing-policy](.agents/skills/writing-policy/SKILL.md) skill
@@ -79,6 +82,11 @@ selects a profile for each artifact or section.
 | Communication | [plain-writing](https://github.com/docwriter-org/plain-writing-skill) | Commit body |
 | Instructions | [ASD-STE100](https://github.com/danyuchn/asd-ste100-skill), strict | Deployment steps |
 | Technical reference | ASD-STE100, STE-flavored | API field description |
+
+The ISO 24495 import includes the shared principles and the English
+techniques and examples. The upstream `SKILL.md` still refers to its Chinese
+materials. The writing policy directs agents to use the shared principles
+when those materials are absent.
 
 The local [bcp14](.agents/skills/bcp14/SKILL.md) skill preserves the meaning
 of requirements. **Required** loads it for every review or draft.
