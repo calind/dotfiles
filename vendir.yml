@@ -1,0 +1,36 @@
+apiVersion: vendir.k14s.io/v1alpha1
+kind: Config
+directories:
+  # Select each file separately because the license is outside the skill.
+  - path: .agents/skills/plain-writing
+    contents:
+      - path: SKILL.md
+        git:
+          url: https://github.com/docwriter-org/plain-writing-skill
+          ref: origin/main
+          skipInitSubmodules: true
+        includePaths: [skills/plain-writing/SKILL.md]
+        newRootPath: skills/plain-writing/SKILL.md
+      - path: LICENSE
+        git:
+          url: https://github.com/docwriter-org/plain-writing-skill
+          ref: origin/main
+          skipInitSubmodules: true
+        includePaths: [LICENSE]
+        newRootPath: LICENSE
+  - path: .agents/skills/iso-24495
+    contents:
+      - path: .
+        git:
+          url: https://github.com/danyuchn/iso-24495-skill
+          ref: origin/master
+          skipInitSubmodules: true
+        includePaths: [SKILL.md, LICENSE, "references/**/*.md", "examples/**/*.md"]
+  - path: .agents/skills/asd-ste100
+    contents:
+      - path: .
+        git:
+          url: https://github.com/danyuchn/asd-ste100-skill
+          ref: origin/master
+          skipInitSubmodules: true
+        includePaths: [SKILL.md, LICENSE, "references/**/*.md", "examples/**/*.md", scripts/ste-lint.py]

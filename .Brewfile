@@ -6,6 +6,8 @@ brew "gzip"
 
 brew "envchain"
 brew "git"
+tap "carvel-dev/carvel"
+brew "vendir"
 brew "neovim"
 brew "tree-sitter-cli"
 brew "zsh"

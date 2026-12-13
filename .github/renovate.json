@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "enabledManagers": ["vendir"],
+  "timezone": "Europe/Bucharest",
+  "automerge": false,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 0-5 * * 1"]
+  },
+  "packageRules": [
+    {
+      "matchManagers": ["vendir"],
+      "groupName": "agent writing skills",
+      "schedule": ["* 0-5 * * 1"],
+      "automerge": false
+    }
+  ]
+}

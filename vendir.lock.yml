@@ -1,0 +1,25 @@
+apiVersion: vendir.k14s.io/v1alpha1
+directories:
+- contents:
+  - git:
+      commitTitle: 'Merge pull request #17 from docwriter-org/cursor/add-docwriter-readme-credits-832e'
+      sha: 7bd9f882262a242433fd8fb8a32bc9189fe1dc0a
+    path: SKILL.md
+  - git:
+      commitTitle: 'Merge pull request #17 from docwriter-org/cursor/add-docwriter-readme-credits-832e'
+      sha: 7bd9f882262a242433fd8fb8a32bc9189fe1dc0a
+    path: LICENSE
+  path: .agents/skills/plain-writing
+- contents:
+  - git:
+      commitTitle: 'feat: ISO 24495-1 plain language skill with English and Traditional Chinese layers...'
+      sha: 113656b0a6a6cbeb3b3c2bb7cf3bc29349cb05cf
+    path: .
+  path: .agents/skills/iso-24495
+- contents:
+  - git:
+      commitTitle: 'fix: restore six fence and list results that b390edb broke...'
+      sha: c5026c9e262e62bf8c500a46a195a92b2469765f
+    path: .
+  path: .agents/skills/asd-ste100
+kind: LockConfig
