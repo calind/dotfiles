@@ -1,34 +1,38 @@
 # Personal agent instructions
 
-## Normative language
-
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
-"SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
-"OPTIONAL" in this document are to be interpreted as described in
-BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
-capitals, as shown here.
-
-[RFC2119]: https://www.rfc-editor.org/rfc/rfc2119
-[RFC8174]: https://www.rfc-editor.org/rfc/rfc8174
-
 ## Writing
 
-- To create, revise, or review prose, the agent MUST use `writing-policy`.
-- The agent MUST select the primary skill by artifact, audience, and purpose.
-- When the policy requires it, the agent MUST use `bcp14` independently.
-- The agent MUST preserve technical accuracy, requirement strength, conditions, exceptions, and scope.
-- The agent MUST NOT invent facts, requirements, measurements, implementation details, or verification results.
-- The agent MUST follow applicable repository conventions.
-- The agent MUST NOT apply prose rules to code, configuration syntax, or structured data.
+Treat these rules as writing defaults. Preserve task-specific
+requirements, harness-defined workflows, and output formats.
 
-## Reporting
+### Generic writing rules
 
-- The agent SHOULD use direct, factual language.
-- The agent MUST distinguish verified results from assumptions.
-- The agent MUST report relevant checks, results, failures, limitations, and remaining work.
+- Use plain, precise English and consistent terminology.
+- Lead with the main point. Remove filler, repetition,
+  artificial contrasts, promotional language, and unnecessary formatting.
+- Preserve facts, conditions, uncertainty, technical identifiers,
+  and requirements.
+- Use the `plain-writing` skill when authoring or revising documentation,
+  explanatory prose, architecture descriptions, ADRs, commit bodies,
+  and pull request descriptions.
+- For instructional passages, including instructions for other agents:
+  use imperatives, state conditions before actions, give one action
+  per step, and place prerequisites and warnings before affected actions.
+  Do not extend these rules to surrounding prose unless explicitly
+  requested.
+- For reusable agent instructions, define scope, constraints, exceptions,
+  and verifiable outcomes. Specify failure handling when needed.
+  Minimize instruction length without sacrificing meaning.
+- Use the `bcp14` skill when explicitly requested to express
+  normative requirements.
 
-## Precedence
-
-These instructions apply within their authorized scope.
-The agent MUST respect higher-priority instructions and security restrictions.
-Normative keywords do not change instruction authority.
+### Commit messages
+- Keep titles under 50 characters and wrap body text at 72 characters.
+- Use the imperative mood in titles and body text.
+- Ttile should be capitalized and comlpete the sentence "If applied,
+  this commit will...", without including the phrase itself.
+- Do not repeat the title, list files or restate the diff unless necessary.
+- Do not invent motivation, implementation details or test results.
+- Preserve exact terminology, identifiers, trailers and breaking-change notices.
+- Use `plain-writing` skill when authoring commit messages.
+- Body should explain the what and why of the change, not the how.

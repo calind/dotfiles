@@ -35,3 +35,11 @@ New-Item -ItemType SymbolicLink -Path $PROFILE -Target "$HOME\dotfiles\Microsoft
 # Console font
 
 [Source Code Pro, nerd-font](https://github.com/ryanoasis/nerd-fonts/releases)
+
+# Vendored code
+
+Third-party files live under `vendor/` and are managed by [vendir](https://carvel.dev/vendir/).
+
+To add a source, add a directory entry to `vendir.yml`, run `vendir sync`,
+add any needed symlink, and add the directory to the backup list in
+`script/bootstrap`.

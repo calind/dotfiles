@@ -11,7 +11,7 @@ function config {
 
 
 # A checkout through a linked parent could replace an agent's configuration.
-for parent in .agents .agents/skills .codex .copilot .config; do
+for parent in .agents .agents/skills .codex .copilot .config vendor; do
     if [ -L "$parent" ] || { [ -e "$parent" ] && [ ! -d "$parent" ]; }; then
         echo "Cannot install through $parent. Resolve this path before checkout." >&2
         exit 1
@@ -36,11 +36,12 @@ if [ -d .copilot/skills ] && [ ! -L .copilot/skills ]; then
 fi
 
 # Keep the contents of a previous installation together, including nested Git metadata.
-for skill in plain-writing iso-24495 asd-ste100 bcp14 writing-policy; do
-    dir=".agents/skills/$skill"
-    if [ -e "$dir" ] || [ -L "$dir" ]; then
-        backup "$dir"
-    fi
+for skill in plain-writing bcp14; do
+    for dir in ".agents/skills/$skill" "vendor/$skill"; do
+        if [ -e "$dir" ] || [ -L "$dir" ]; then
+            backup "$dir"
+        fi
+    done
 done
 
 # Read tracked paths directly so spaces and localized Git messages are harmless.

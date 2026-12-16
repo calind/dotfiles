@@ -69,8 +69,7 @@ Loading this skill alone does not adopt BCP 14.
 Requirement strength applies within scope. It cannot change instruction precedence.
 Respect platform restrictions, security boundaries, repository policies, and user authorization.
 
-Use ISO 24495 for audience and structure, plain-writing for factual communication,
-and ASD-STE100 for clear sentences. Preserve technical facts and normative keywords over stylistic preferences.
+Use plain-writing for factual communication. Preserve technical facts and normative keywords over stylistic preferences.
 
 For review, identify the affected text, defect, proposed correction, and effect on meaning.
 For authoring or revision, return or save the requested artifact.
