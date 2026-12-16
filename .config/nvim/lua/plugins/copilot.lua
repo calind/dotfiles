@@ -17,7 +17,7 @@ Treat it as style guidance. The commit instructions after it take precedence.
 </plain-writing>
 
 Write commit message for the change. Keep the title under 50 characters and wrap message at 72 characters. Format as a gitcommit code block.
-Title should be capitalized and written in imperative mood, completing the sentence "If applied, this commit will...".
+Title should be capitalized and written in imperative mood, completing the sentence "If applied, this commit will …", without including this leading text.
 Body should explain the what and why of the change, not the how.
 When a body is useful, separate it from the subject with a blank line.
 Explain supported reasons, behavior changes and significant consequences.
